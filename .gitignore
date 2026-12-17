@@ -1,0 +1,17 @@
+# real member data - keep out of the public repo
+tests/sample.prf
+tests/sample_roster.csv
+tests/shot_*.png
+
+# build output
+build/
+dist/
+dist-installer/
+dist-linux/
+*.spec
+.venv/
+.venv-linux/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.bak

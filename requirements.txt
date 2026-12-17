@@ -1,0 +1,5 @@
+# Martek PRF Studio v1.5.1
+PySide6>=6.6
+keyring>=24
+pyinstaller>=6.0
+paramiko>=3.4

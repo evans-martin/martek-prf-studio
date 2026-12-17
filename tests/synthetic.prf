@@ -1,0 +1,8 @@
+[General]
+ProfileVersion="2"
+ProfileURL=https://example.org/downloads/SAMPLE.prf
+[Callsigns]
+Callsign = "|State|Remarks|QSL Info|City|Name|County|Grid|Street|Zip|DXCC|Country|Status|Preferred Name"
+N0CALL  = "|TN|#101# Sam||Springfield|Samuel Example|Sample||||"
+K1TEST  = "|TN|#102# (no club info)||Shelbyville|Jane Q Public|Sample||||"
+W2DEMO  = "|TN|#103# Al||Fairview|Albert Demo|Sample||||"

@@ -1,0 +1,84 @@
+# Builds the Windows installer and the Linux packages and publishes a GitHub Release.
+# Use:  git tag v1.5.0 && git push origin v1.5.0     (or Actions > release > Run workflow, to build without publishing)
+name: release
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Version
+        id: v
+        shell: bash
+        run: |
+          VER=$(python -c "import re;print(re.search(r'APP_VERSION\s*=\s*\"([^\"]+)\"', open('prfstudio/version.py').read()).group(1))")
+          echo "ver=$VER" >> "$GITHUB_OUTPUT"
+          if [ "${GITHUB_REF_TYPE}" = "tag" ] && [ "${GITHUB_REF_NAME}" != "v$VER" ]; then echo "Tag ${GITHUB_REF_NAME} does not match version.py ($VER)"; exit 1; fi
+      - run: python -m pip install -r requirements.txt
+      - name: Build the app
+        run: python -m PyInstaller --noconfirm --clean --windowed --name "Martek PRF Studio" --icon installer\prfstudio.ico --add-data "prfstudio\assets;prfstudio\assets" --collect-submodules keyring.backends run_prfstudio.py
+      - name: Self-test the built app
+        shell: pwsh
+        run: |
+          $env:QT_QPA_PLATFORM = "offscreen"
+          $p = Start-Process -FilePath "dist\Martek PRF Studio\Martek PRF Studio.exe" -ArgumentList "--selftest","tests\synthetic.prf" -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "self-test failed (exit $($p.ExitCode))" }
+      - run: choco install innosetup -y --no-progress
+      - name: Build the installer
+        run: '& "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" /DMyAppVersion=${{ steps.v.outputs.ver }} installer\PRFStudio.iss'
+      - name: Portable zip
+        run: Compress-Archive -Force -Path "dist\Martek PRF Studio\*" -DestinationPath "dist-installer\Martek_PRF_Studio_Portable_v${{ steps.v.outputs.ver }}.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: |
+            dist-installer/*.exe
+            dist-installer/*.zip
+
+  linux:
+    runs-on: ubuntu-22.04     # older glibc, so the packages run on more distributions
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: sudo apt-get update && sudo apt-get install -y libegl1 libgl1 libxkbcommon-x11-0 libxcb-cursor0 libdbus-1-3 libfontconfig1
+      - run: chmod +x build_linux.sh && ./build_linux.sh
+      - name: Self-test the built app
+        run: QT_QPA_PLATFORM=offscreen dist/martek-prf-studio/martek-prf-studio --selftest tests/synthetic.prf
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux
+          path: |
+            dist-linux/*.deb
+            dist-linux/*.tar.gz
+
+  publish:
+    if: github.ref_type == 'tag'
+    needs: [windows, linux]
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: out, merge-multiple: true }
+      - name: Checksums and guide
+        run: |
+          cp prfstudio/assets/User_Guide.pdf "out/Martek_PRF_Studio_User_Guide.pdf"
+          cd out && sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt
+      - name: Release notes from CHANGELOG
+        run: |
+          VER="${GITHUB_REF_NAME#v}"
+          awk -v v="$VER" '$0 ~ "^## "v"$" {f=1; next} /^## / {f=0} f' CHANGELOG.md > notes.md
+          [ -s notes.md ] || echo "Martek PRF Studio $VER" > notes.md
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" out/* --title "Martek PRF Studio ${GITHUB_REF_NAME#v}" --notes-file notes.md

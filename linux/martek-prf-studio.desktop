@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Martek PRF Studio
+GenericName=NetLogger profile editor
+Comment=Edit, check and upload NetLogger club profile (.prf) files
+Exec=/opt/martek-prf-studio/martek-prf-studio %f
+Icon=martek-prf-studio
+Terminal=false
+Categories=Network;HamRadio;Utility;
+MimeType=application/x-netlogger-prf;
+StartupWMClass=martek-prf-studio
