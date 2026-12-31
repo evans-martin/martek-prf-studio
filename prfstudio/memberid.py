@@ -1,4 +1,4 @@
-"""Martek PRF Studio v1.5.1 - generic Member ID import from a CSV file.
+"""Martek PRF Studio v1.5.2 - generic Member ID import from a CSV file.
 
 Nothing here is specific to any one club or net: the user maps one CSV column to the
 call sign and one to the Member ID, entries are matched on call sign, and the IDs are

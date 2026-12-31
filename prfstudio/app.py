@@ -1,4 +1,4 @@
-"""Martek PRF Studio v1.5.1 - main window."""
+"""Martek PRF Studio v1.5.2 - main window."""
 from __future__ import annotations
 
 import csv
@@ -924,6 +924,12 @@ def selftest(path: str) -> int:
             importlib.import_module(mod)
         except Exception as exc:
             problems.append(f"missing module {mod}: {exc}")
+    try:
+        from .tls import client_context
+        if not client_context().cert_store_stats()["x509_ca"]:
+            problems.append("no trusted root certificates")
+    except Exception as exc:
+        problems.append(f"TLS settings: {exc}")
     app = QApplication.instance() or QApplication([])
     if logo_pixmap().isNull():
         problems.append("logo missing")

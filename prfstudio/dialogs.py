@@ -1,4 +1,4 @@
-"""Martek PRF Studio v1.5.1 - dialogs."""
+"""Martek PRF Studio v1.5.2 - dialogs."""
 from __future__ import annotations
 
 import os

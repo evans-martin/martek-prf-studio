@@ -1,8 +1,8 @@
 @echo off
-rem Martek PRF Studio v1.5.1 - build script (run on Windows with Python 3.10+)
+rem Martek PRF Studio v1.5.2 - build script (run on Windows with Python 3.10+)
 setlocal
 cd /d "%~dp0"
-echo === Martek PRF Studio 1.5.1 build ===
+echo === Martek PRF Studio 1.5.2 build ===
 python -m venv .venv || goto :err
 call .venv\Scripts\activate.bat || goto :err
 python -m pip install --upgrade pip || goto :err

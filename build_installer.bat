@@ -1,8 +1,8 @@
 @echo off
-rem Martek PRF Studio v1.5.1 - builds the app and the Windows installer (run on Windows, Python 3.10+)
+rem Martek PRF Studio v1.5.2 - builds the app and the Windows installer (run on Windows, Python 3.10+)
 setlocal
 cd /d "%~dp0"
-set VER=1.5.1
+set VER=1.5.2
 echo === Martek PRF Studio %VER%: app + installer ===
 python -m venv .venv || goto :err
 call .venv\Scripts\activate.bat || goto :err

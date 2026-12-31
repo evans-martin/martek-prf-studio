@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.2
+- Fixed: "certificate has expired" on QRZ lookups, downloads and uploads on some Windows PCs, although the server's certificate was valid. An expired certificate left behind in Windows was used in place of the current one. Expired Windows certificates are now ignored, and the app also brings Mozilla's list of trusted roots (certifi). Certificates and host names are still always checked.
+- When QRZ's certificate cannot be verified, the message says so plainly and says that the password was not sent.
+
 ## 1.5.1
 - About box now shows the author (name, call sign and email), copyright and license, and a link to the project's GitHub page.
 - User guide brought in line with the 1.5.0 app: editing happens in the table (the right-hand panel is the QRZ comparison), Apply QRZ updates picks categories rather than single changes, where backups go, how passwords behave when not remembered, the Needs attention checks, search, the portable zip and all-users install on the Releases page, and the known-hosts file name.

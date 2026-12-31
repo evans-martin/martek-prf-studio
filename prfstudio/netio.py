@@ -1,4 +1,4 @@
-"""Martek PRF Studio v1.5.1 - file transfers.
+"""Martek PRF Studio v1.5.2 - file transfers.
 
 Download:  http(s)://  ftp://  ftps:// (explicit TLS)  sftp:// (SSH)
 Upload:    FTP, FTPS (explicit or implicit TLS), SFTP (SSH) and HTTPS (PUT or POST).
@@ -23,6 +23,7 @@ from dataclasses import dataclass, field
 from typing import Optional
 from urllib.parse import quote, unquote, urlparse
 
+from .tls import client_context
 from .version import APP_NAME, APP_VERSION
 
 USER_AGENT = f"{APP_NAME}/{APP_VERSION}"
@@ -104,7 +105,7 @@ def _ftp_connect(t: Target) -> ftplib.FTP:
     port = t.port or DEFAULT_PORTS.get(proto, 21)
     try:
         if proto in ("ftps", "ftps-implicit"):
-            ctx = t.ssl_context or ssl.create_default_context()
+            ctx = t.ssl_context or client_context()
             cls = _ImplicitFTP_TLS if proto == "ftps-implicit" else ftplib.FTP_TLS
             ftp: ftplib.FTP = cls(context=ctx, timeout=TIMEOUT)
         else:
@@ -306,7 +307,7 @@ def _auth_header(auth: str, user: str, password: str, token: str) -> Optional[st
 
 def _open(req: urllib.request.Request, ctx: Optional[ssl.SSLContext]):
     try:
-        return urllib.request.urlopen(req, timeout=TIMEOUT, context=ctx)
+        return urllib.request.urlopen(req, timeout=TIMEOUT, context=ctx or client_context())
     except urllib.error.HTTPError as exc:
         raise NetError(f"The server answered {exc.code} {exc.reason}.") from exc
     except urllib.error.URLError as exc:

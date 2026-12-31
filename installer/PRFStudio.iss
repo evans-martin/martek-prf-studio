@@ -1,7 +1,7 @@
-; Martek PRF Studio v1.5.1 - Inno Setup script
-; Build with:  ISCC /DMyAppVersion=1.5.1 installer\PRFStudio.iss   (build_installer.bat does this for you)
+; Martek PRF Studio v1.5.2 - Inno Setup script
+; Build with:  ISCC /DMyAppVersion=1.5.2 installer\PRFStudio.iss   (build_installer.bat does this for you)
 #ifndef MyAppVersion
-  #define MyAppVersion "1.5.1"
+  #define MyAppVersion "1.5.2"
 #endif
 #define MyAppName "Martek PRF Studio"
 #define MyAppPublisher "Martek"
