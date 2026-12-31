@@ -1,4 +1,4 @@
-"""Martek PRF Studio v1.5.1 - NetLogger club profile (.prf) model.
+"""Martek PRF Studio v1.5.2 - NetLogger club profile (.prf) model.
 
 File layout (ProfileVersion 2):
 

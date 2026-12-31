@@ -1,4 +1,4 @@
-"""Martek PRF Studio v1.5.1 - look and feel."""
+"""Martek PRF Studio v1.5.2 - look and feel."""
 from PySide6.QtCore import Qt, QRectF
 from PySide6.QtGui import QColor, QFont, QIcon, QPainter, QPixmap, QLinearGradient, QBrush, QPen
 

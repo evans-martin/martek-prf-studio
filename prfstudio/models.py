@@ -1,4 +1,4 @@
-"""Martek PRF Studio v1.5.1 - table model and filtering."""
+"""Martek PRF Studio v1.5.2 - table model and filtering."""
 from __future__ import annotations
 
 from typing import Callable, Dict, List, Optional, Set

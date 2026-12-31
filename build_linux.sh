@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Martek PRF Studio v1.5.1 - builds the Linux app: a .tar.gz (any distro) and a .deb (Debian/Ubuntu/Mint)
+# Martek PRF Studio v1.5.2 - builds the Linux app: a .tar.gz (any distro) and a .deb (Debian/Ubuntu/Mint)
 # Needs Python 3.10+ and, for the .deb, dpkg-deb. Run on the oldest distro you want to support
 # (the build links against that system's glibc).
 set -euo pipefail
 cd "$(dirname "$0")"
-VER=1.5.1
+VER=1.5.2
 python3 -m venv .venv-linux
 . .venv-linux/bin/activate
 python -m pip install --upgrade pip

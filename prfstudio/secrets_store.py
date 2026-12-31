@@ -1,4 +1,4 @@
-"""Martek PRF Studio v1.5.1 - passwords go to Windows Credential Manager (via keyring).
+"""Martek PRF Studio v1.5.2 - passwords go to Windows Credential Manager (via keyring).
 If keyring is unavailable the secret simply is not remembered."""
 from .version import APP_NAME
 

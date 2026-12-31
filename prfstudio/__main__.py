@@ -1,4 +1,4 @@
-"""Martek PRF Studio v1.5.1 - entry point."""
+"""Martek PRF Studio v1.5.2 - entry point."""
 from prfstudio.app import main
 
 if __name__ == "__main__":

@@ -1,4 +1,4 @@
-"""Martek PRF Studio v1.5.1 - QRZ.com XML Data client and comparison logic.
+"""Martek PRF Studio v1.5.2 - QRZ.com XML Data client and comparison logic.
 
 Requires a QRZ XML Data subscription. QRZ asks clients to be gentle, so lookups are
 throttled (default one every 0.6 s) and the session key is reused.
@@ -7,7 +7,9 @@ from __future__ import annotations
 
 import datetime as dt
 import re
+import ssl
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -15,6 +17,7 @@ from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Tuple
 
 from .core import Entry, norm_call
+from .tls import client_context
 from .version import APP_NAME, APP_VERSION
 
 QRZ_URL = "https://xmldata.qrz.com/xml/current/"
@@ -78,6 +81,7 @@ class QrzClient:
         self.min_interval = min_interval
         self.key: Optional[str] = None
         self._last = 0.0
+        self._ctx: Optional[ssl.SSLContext] = None
 
     def _get(self, params: Dict[str, str]) -> str:
         wait = self.min_interval - (time.time() - self._last)
@@ -86,8 +90,16 @@ class QrzClient:
         q = urllib.parse.urlencode(params)
         req = urllib.request.Request(f"{self.base_url}?{q}", headers={"User-Agent": f"{APP_NAME}/{APP_VERSION}"})
         try:
-            with urllib.request.urlopen(req, timeout=30) as r:
+            if self._ctx is None:
+                self._ctx = client_context()
+            with urllib.request.urlopen(req, timeout=30, context=self._ctx) as r:
                 return r.read().decode("utf-8", errors="replace")
+        except urllib.error.URLError as exc:
+            if isinstance(exc.reason, ssl.SSLCertVerificationError):
+                raise QrzError(f"QRZ's security certificate could not be verified: {exc.reason.verify_message}. "
+                               "Your QRZ password was not sent and is not the cause. "
+                               "Check that this computer's date and time are right.") from exc
+            raise QrzError(f"QRZ request failed: {exc}") from exc
         except Exception as exc:
             raise QrzError(f"QRZ request failed: {exc}") from exc
         finally:

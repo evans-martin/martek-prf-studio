@@ -1,6 +1,6 @@
-"""Martek PRF Studio - version constants (v1.5.1)."""
+"""Martek PRF Studio - version constants (v1.5.2)."""
 APP_NAME = "Martek PRF Studio"
-APP_VERSION = "1.5.1"
+APP_VERSION = "1.5.2"
 ORG_NAME = "Martek"
 AUTHOR = "Evans Martin"
 AUTHOR_CALLSIGN = "N9ELM"
